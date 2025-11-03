@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Weather App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .spinner { border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body id="body" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-400 to-purple-500 transition-all duration-500">
+    <div class="bg-white bg-opacity-90 p-8 rounded-2xl shadow-2xl max-w-md w-full backdrop-blur-sm">
+        <h1 class="text-3xl font-bold text-center mb-6 text-gray-800">🌤️ Creative Weather</h1>
+        <div class="flex mb-4">
+            <input type="text" id="cityInput" placeholder="Enter city name..." class="flex-1 p-3 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <button id="getWeatherBtn" class="bg-blue-500 text-white p-3 rounded-r-lg hover:bg-blue-600 transition-colors">🔍</button>
+        </div>
+        <div id="loading" class="hidden mb-4">
+            <div class="spinner"></div>
+            <p class="text-center text-gray-600 mt-2">Fetching weather...</p>
+        </div>
+        <div id="weatherInfo" class="mt-6 hidden fade-in">
+            <div class="text-center mb-4">
+                <img id="weatherIcon" src="" alt="Weather Icon" class="w-16 h-16 mx-auto">
+                <h2 class="text-2xl font-semibold text-gray-800" id="cityName"></h2>
+                <p class="text-gray-600 capitalize" id="description"></p>
+            </div>
+            <div class="grid grid-cols-2 gap-4 text-center">
+                <div class="bg-blue-100 p-4 rounded-lg">
+                    <p class="text-3xl font-bold text-blue-600" id="temperature"></p>
+                    <p class="text-sm text-gray-500">Temperature</p>
+                </div>
+                <div class="bg-green-100 p-4 rounded-lg">
+                    <p class="text-2xl font-bold text-green-600" id="humidity"></p>
+                    <p class="text-sm text-gray-500">Humidity (%)</p>
+                </div>
+                <div class="bg-yellow-100 p-4 rounded-lg">
+                    <p class="text-2xl font-bold text-yellow-600" id="windSpeed"></p>
+                    <p class="text-sm text-gray-500">Wind (m/s)</p>
+                </div>
+                <div class="bg-purple-100 p-4 rounded-lg">
+                    <p class="text-2xl font-bold text-purple-600" id="feelsLike"></p>
+                    <p class="text-sm text-gray-500">Feels Like</p>
+                </div>
+            </div>
+        </div>
+        <p id="error" class="text-red-500 mt-4 hidden text-center">⚠️ <span id="errorText"></span></p>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
