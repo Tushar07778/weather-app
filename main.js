@@ -1,4 +1,4 @@
-const apiKey = 'ee1a09130892216e35349ddf0a3cb671'; // Replace with your OpenWeatherMap API key
+const apiKey = '65ba8983bea7090f73dcf5eed1f1b145'; 
 const cityInput = document.getElementById('cityInput');
 const getWeatherBtn = document.getElementById('getWeatherBtn');
 const weatherInfo = document.getElementById('weatherInfo');
@@ -28,18 +28,15 @@ async function fetchWeather(city) {
     weatherInfo.classList.add('hidden');
     error.classList.add('hidden');
     try {
-        // Basic client-side validation for API key
         if (!apiKey || apiKey.trim().length < 10 || apiKey.toLowerCase().includes('replace')) {
             throw new Error('API key is missing or looks invalid. Check the `apiKey` in main.js.');
         }
 
         const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${apiKey}&units=metric`;
         const response = await fetch(url);
-        // Parse JSON body (API returns useful message fields even on errors)
         const data = await response.json();
 
         if (!response.ok) {
-            // OpenWeatherMap typically returns { cod: 401, message: "Invalid API key" } or similar
             const serverMsg = data && data.message ? data.message : `HTTP ${response.status}`;
             throw new Error(serverMsg);
         }
@@ -62,7 +59,6 @@ function displayWeather(data) {
     feelsLike.textContent = `${Math.round(data.main.feels_like)}°C`;
     weatherIcon.src = `https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`;
     
-    // Dynamic background based on weather
     const weatherMain = data.weather[0].main.toLowerCase();
     if (weatherMain.includes('clear')) {
         body.className = 'min-h-screen flex items-center justify-center bg-gradient-to-br from-yellow-400 to-orange-500 transition-all duration-500';
